@@ -1,0 +1,82 @@
+{
+  "id": "apick-kr-search-rank-check",
+  "bin": "kr-search-rank-check",
+  "title": "네이버 검색 노출 순위 점검",
+  "description": "키워드의 네이버 검색 노출 순위를 확인해 표로 기록합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "확인 개수",
+      "default": "10"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/naver_rank",
+      "params": {
+        "keyword": "{input}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "키워드",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "순위",
+      "path": [
+        "rank",
+        "position"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title",
+        "name"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "주소",
+      "path": [
+        "url",
+        "link"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "items",
+      "ranks"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "순위 변동"
+    }
+  ],
+  "watch": {
+    "key": [
+      "키워드",
+      "주소"
+    ],
+    "fields": [
+      "순위"
+    ],
+    "markFirstRun": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "사업자 조회"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/naver_rank": {
+      "results": [
+        {
+          "rank": 1,
+          "title": "예시 블로그",
+          "url": "https://blog.example.com/1"
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "순위": 1
+  },
+  "expectedRows": [
+    {
+      "입력값": "사업자 조회",
+      "키워드": "사업자 조회",
+      "순위": 1,
+      "제목": "예시 블로그",
+      "주소": "https://blog.example.com/1",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/naver_rank"
+  ],
+  "expectedFirstParams": {
+    "keyword": "사업자 조회",
+    "limit": "10"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "apick-kr-search-rank-check",
+  "version": "1.0.0",
+  "description": "네이버 검색 노출 순위 점검 — 키워드의 네이버 검색 노출 순위를 확인해 표로 기록합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "kr-search-rank-check": "bin/kr-search-rank-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/kr-search-rank-check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "seo",
+    "rank"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
